@@ -14,7 +14,7 @@ public class MessagePublisher
 
     public async Task Publish(string content)
     {
-        var publishEndpoint = await _sendEndpointProvider.GetSendEndpoint(new Uri("queue:message-queue"));
+        var publishEndpoint = await _sendEndpointProvider.GetSendEndpoint(new Uri("queue:my-queue"));
         await publishEndpoint.Send(new Message { MessageId = Guid.NewGuid(), Content = content });
     }
 }
