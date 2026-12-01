@@ -1,7 +1,7 @@
 ﻿using MassTransit;
 using Models;
 
-namespace producer;
+namespace Producer;
 
 public class MessagePublisher
 {
