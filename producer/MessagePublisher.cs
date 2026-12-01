@@ -3,11 +3,11 @@ using Models;
 
 namespace producer;
 
-public class Publisher
+public class MessagePublisher
 {
     private readonly ISendEndpointProvider _sendEndpointProvider;
 
-    public Publisher(ISendEndpointProvider sendEndpointProvider)
+    public MessagePublisher(ISendEndpointProvider sendEndpointProvider)
     {
         _sendEndpointProvider = sendEndpointProvider;
     }
