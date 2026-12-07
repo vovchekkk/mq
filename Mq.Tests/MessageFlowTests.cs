@@ -5,7 +5,7 @@ using MassTransit.Testing;
 using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
-using consumer;
+using Consumer;
 using Models;
 using Producer;
 
@@ -40,7 +40,7 @@ public class MessageFlowTests
         await harness.Start();
 
         var publisher = provider.GetRequiredService<MessagePublisher>();
-        var consumerHarness = harness.GetConsumerHarness<Consumer>();
+        var consumerHarness = harness.GetConsumerHarness<MessageConsumer>();
         const string content = "Проверка доставки в consumer";
 
         await publisher.Publish(content);
@@ -48,7 +48,7 @@ public class MessageFlowTests
         Assert.True(
             await consumerHarness.Consumed.Any<Message>(x =>
                 x.Context.Message.Content == content),
-            "Consumer не получил сообщение, отправленное через message-queue.");
+            "MessageConsumer не получил сообщение, отправленное через message-queue.");
     }
 
     private static ServiceProvider BuildProvider()
@@ -61,14 +61,14 @@ public class MessageFlowTests
                     testTimeout: TimeSpan.FromSeconds(30),
                     testInactivityTimeout: TimeSpan.FromSeconds(5));
 
-                config.AddConsumer<Consumer>();
+                config.AddConsumer<MessageConsumer>();
 
                 config.UsingInMemory((context, cfg) =>
                 {
                     cfg.ReceiveEndpoint("message-queue", endpoint =>
                     {
                         endpoint.UseInMemoryOutbox(context);
-                        endpoint.ConfigureConsumer<Consumer>(context);
+                        endpoint.ConfigureConsumer<MessageConsumer>(context);
                     });
                 });
             })

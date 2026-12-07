@@ -1,5 +1,5 @@
 using MassTransit;
-using consumer;
+using Consumer;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,7 +14,7 @@ builder.Services.AddMassTransit(config =>
         cfg.ReceiveEndpoint("message-queue", e =>
         {
             e.UseInMemoryOutbox(context);
-            e.Consumer<Consumer>();
+            e.Consumer<MessageConsumer>();
         });
     });
 });

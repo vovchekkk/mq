@@ -1,9 +1,9 @@
 using MassTransit;
 using Models;
 
-namespace consumer;
+namespace Consumer;
 
-public class Consumer: IConsumer<Message>
+public class MessageConsumer: IConsumer<Message>
 {
     public Task Consume(ConsumeContext<Message> context)
     {
