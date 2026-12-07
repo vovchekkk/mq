@@ -2,7 +2,7 @@ using MassTransit;
 
 namespace Models;
 
-public class MyConsumer: IConsumer<Message>
+public class Consumer: IConsumer<Message>
 {
     public Task Consume(ConsumeContext<Message> context)
     {

@@ -11,10 +11,10 @@ builder.Services.AddMassTransit(config =>
             h.Password("guest");
         });
 
-        cfg.ReceiveEndpoint("my-queue", e =>
+        cfg.ReceiveEndpoint("message-queue", e =>
         {
             e.UseInMemoryOutbox(context);
-            e.Consumer<MyConsumer>();
+            e.Consumer<Consumer>();
         });
     });
 });

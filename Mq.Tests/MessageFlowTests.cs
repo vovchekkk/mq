@@ -40,7 +40,7 @@ public class MessageFlowTests
         await harness.Start();
 
         var publisher = provider.GetRequiredService<MessagePublisher>();
-        var consumerHarness = harness.GetConsumerHarness<MyConsumer>();
+        var consumerHarness = harness.GetConsumerHarness<Consumer>();
         const string content = "Проверка доставки в consumer";
 
         await publisher.Publish(content);
@@ -48,7 +48,7 @@ public class MessageFlowTests
         Assert.True(
             await consumerHarness.Consumed.Any<Message>(x =>
                 x.Context.Message.Content == content),
-            "MyConsumer не получил сообщение, отправленное через my-queue.");
+            "Consumer не получил сообщение, отправленное через message-queue.");
     }
 
     private static ServiceProvider BuildProvider()
@@ -61,13 +61,13 @@ public class MessageFlowTests
                     testTimeout: TimeSpan.FromSeconds(30),
                     testInactivityTimeout: TimeSpan.FromSeconds(5));
 
-                config.AddConsumer<MyConsumer>();
+                config.AddConsumer<Consumer>();
 
                 config.UsingInMemory((context, cfg) =>
                 {
-                    cfg.ReceiveEndpoint("my-queue", endpoint =>
+                    cfg.ReceiveEndpoint("message-queue", endpoint =>
                     {
-                        endpoint.ConfigureConsumer<MyConsumer>(context);
+                        endpoint.ConfigureConsumer<Consumer>(context);
                     });
                 });
             })
